@@ -45,6 +45,16 @@ class VerificationCodeServiceTest {
         // given
         ZonedDateTime createdAt = ZonedDateTime.now(clock);
         VerificationCode verificationCode = new VerificationCode("lawal", createdAt);
+        given(clock.instant()).willReturn(createdAt.plusMinutes(15).toInstant());
+        boolean actual = underTest.isExpired(verificationCode);
+        assertThat(actual).isFalse();
+    }
+
+    @Test
+    void shouldReturnTrueWhenCodeHasExpired() {
+        // given
+        ZonedDateTime createdAt = ZonedDateTime.now(clock);
+        VerificationCode verificationCode = new VerificationCode("lawal", createdAt);
         given(clock.instant()).willReturn(createdAt.plusMinutes(30).toInstant());
         boolean actual = underTest.isExpired(verificationCode);
         assertThat(actual).isTrue();
